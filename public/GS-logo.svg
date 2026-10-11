@@ -1,57 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
     <!-- Background Gradient -->
-    <linearGradient id="gs-logo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#9333EA" />
-      <stop offset="50%" stop-color="#7C3AED" />
+    <linearGradient id="gs-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="45%" stop-color="#7C3AED" />
       <stop offset="100%" stop-color="#4F46E5" />
     </linearGradient>
 
-    <!-- Border highlight -->
-    <linearGradient id="gs-logo-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15" />
+    <!-- Top Glow Overlay -->
+    <radialGradient id="gs-top-glow" cx="50%" cy="15%" r="75%">
+      <stop offset="0%" stop-color="#DDD6FE" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Premium Glass Rim Border -->
+    <linearGradient id="gs-rim-border" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
+      <stop offset="40%" stop-color="#DDD6FE" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12" />
     </linearGradient>
 
-    <!-- Star Accent Gradient -->
-    <linearGradient id="gs-star-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF69B4" />
-      <stop offset="100%" stop-color="#F43F5E" />
+    <!-- Monogram Fill Gradient -->
+    <linearGradient id="gs-glyph-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1EDFF" />
     </linearGradient>
+
+    <!-- Code Bracket Gradient -->
+    <linearGradient id="gs-bracket-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#A5B4FC" stop-opacity="0.75" />
+    </linearGradient>
+
+    <!-- Sparkle Star Accent Gradient -->
+    <linearGradient id="gs-sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" />
+      <stop offset="100%" stop-color="#FB7185" />
+    </linearGradient>
+
+    <!-- Drop Shadow Filter for Glyph Depth -->
+    <filter id="gs-shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.4" />
+    </filter>
   </defs>
 
-  <!-- Background Squircle Container (Edge to Edge for Maximum Visibility) -->
-  <rect x="0" y="0" width="512" height="512" rx="120" fill="url(#gs-logo-bg)" />
-  <rect x="6" y="6" width="500" height="500" rx="114" fill="none" stroke="url(#gs-logo-border)" stroke-width="8" />
+  <!-- Base Squircle Container -->
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#gs-bg-grad)" />
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#gs-top-glow)" />
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="none" stroke="url(#gs-rim-border)" stroke-width="7" />
 
-  <!-- Code Bracket Left '<' -->
-  <path d="M 68 256 L 118 206 M 68 256 L 118 306" 
-        stroke="#FFFFFF" 
-        stroke-opacity="0.8" 
-        stroke-width="28" 
+  <!-- Code Accent Brackets: < and > -->
+  <path d="M 72 216 L 42 256 L 72 296" 
+        stroke="url(#gs-bracket-grad)" 
+        stroke-width="18" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        fill="none" />
+  
+  <path d="M 440 216 L 470 256 L 440 296" 
+        stroke="url(#gs-bracket-grad)" 
+        stroke-width="18" 
         stroke-linecap="round" 
         stroke-linejoin="round" 
         fill="none" />
 
-  <!-- Code Bracket Right '>' -->
-  <path d="M 444 256 L 394 206 M 444 256 L 394 306" 
-        stroke="#FFFFFF" 
-        stroke-opacity="0.8" 
-        stroke-width="28" 
-        stroke-linecap="round" 
-        stroke-linejoin="round" 
-        fill="none" />
+  <!-- Monogram Group with Subtle 3D Shadow -->
+  <g filter="url(#gs-shadow)">
+    <!-- Letter G -->
+    <!-- Geometric smooth G with inward terminal -->
+    <path d="M 234 186
+             C 218 152 188 138 154 138
+             C 106 138 82 180 82 256
+             C 82 332 106 374 154 374
+             C 198 374 230 342 234 294
+             L 234 252
+             L 164 252
+             L 164 286
+             L 198 286
+             C 194 316 178 338 154 338
+             C 126 338 118 306 118 256
+             C 118 206 126 174 154 174
+             C 174 174 192 184 204 204
+             Z" 
+          fill="url(#gs-glyph-grad)" />
 
-  <!-- Monogram 'G' Vector -->
-  <path d="M 238 186 C 224 158 202 144 176 144 C 132 144 112 184 112 256 C 112 328 132 368 176 368 C 220 368 238 330 238 282 V 246 H 168 V 282 H 202 C 200 310 192 328 176 328 C 148 328 144 294 144 256 C 144 218 148 184 176 184 C 194 184 206 194 216 210 Z" 
-        fill="#FFFFFF" />
+    <!-- Letter S -->
+    <!-- Geometric balanced S -->
+    <path d="M 374 186
+             C 360 154 334 138 298 138
+             C 256 138 238 168 238 206
+             C 238 244 266 262 300 274
+             C 334 286 352 300 352 324
+             C 352 344 334 354 304 354
+             C 270 354 250 334 246 304
+             L 212 308
+             C 218 350 248 374 304 374
+             C 356 374 388 348 388 318
+             C 388 274 356 256 322 244
+             C 292 234 274 224 274 202
+             C 274 186 288 174 308 174
+             C 330 174 346 186 354 204
+             Z" 
+          fill="url(#gs-glyph-grad)" />
+  </g>
 
-  <!-- Monogram 'S' Vector -->
-  <path d="M 364 186 C 350 158 328 144 298 144 C 254 144 234 176 234 216 C 234 256 262 272 298 282 C 334 292 356 306 356 334 C 356 360 332 368 298 368 C 260 368 238 346 234 312 L 268 304 C 271 326 282 334 298 334 C 314 334 322 324 322 312 C 322 296 304 286 278 276 C 242 262 200 244 200 216 C 200 184 242 176 298 176 C 326 176 348 186 356 200 Z" 
-        fill="#FFFFFF" />
-
-  <!-- 4-Pointed Sparkle Star Top Right -->
-  <path d="M 405 85 Q 405 110 430 110 Q 405 110 405 135 Q 405 110 380 110 Q 405 110 405 85 Z" 
-        fill="url(#gs-star-grad)" />
-  <circle cx="405" cy="110" r="5" fill="#FFFFFF" opacity="0.95" />
+  <!-- Tech Accent: 4-Pointed Sparkle Star (Top Right) -->
+  <path d="M 406 92 Q 406 114 428 114 Q 406 114 406 136 Q 406 114 384 114 Q 406 114 406 92 Z" 
+        fill="url(#gs-sparkle-grad)" />
+  <circle cx="406" cy="114" r="4.5" fill="#FFFFFF" opacity="0.95" />
 </svg>
