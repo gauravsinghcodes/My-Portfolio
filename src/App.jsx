@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -12,14 +12,6 @@ import { ThemeProvider, useTheme } from "./context/ThemeContext";
 
 function MainContent() {
   const { darkMode } = useTheme();
-  const [sakuraEnabled, setSakuraEnabled] = useState(() => {
-    const saved = localStorage.getItem("sakuraRain");
-    return saved !== null ? saved === "true" : true;
-  });
-
-  useEffect(() => {
-    localStorage.setItem("sakuraRain", String(sakuraEnabled));
-  }, [sakuraEnabled]);
 
   useEffect(() => {
     const syncVisibility = () => {
@@ -33,15 +25,11 @@ function MainContent() {
     };
   }, []);
 
-  const toggleSakura = () => {
-    setSakuraEnabled((prev) => !prev);
-  };
-
   return (
     <div className={`min-h-screen transition-colors duration-300 ${darkMode ? "bg-[#0e0e17] text-[#F8FAFC]" : "bg-[#F7F7FA] text-[#171721]"
       }`}>
-      <SakuraRain enabled={sakuraEnabled} />
-      <Navbar sakuraEnabled={sakuraEnabled} onToggleSakura={toggleSakura} />
+      <SakuraRain />
+      <Navbar />
       <main>
         <Hero />
         <About />

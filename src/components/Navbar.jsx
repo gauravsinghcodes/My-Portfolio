@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Menu, X, ExternalLink, Sun, Moon } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
-import { SakuraIcon } from "./Icons";
 
-function Navbar({ sakuraEnabled = true, onToggleSakura }) {
+function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const { darkMode, toggleTheme } = useTheme();
@@ -64,18 +63,15 @@ function Navbar({ sakuraEnabled = true, onToggleSakura }) {
             </a>
           ))}
 
-          <div className="flex items-center gap-2.5">
-
-            {/* Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              className="nav-icon-btn p-2.5 rounded-full cursor-pointer"
-              aria-label="Toggle theme"
-              title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          </div>
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            className="nav-icon-btn p-2.5 rounded-full cursor-pointer"
+            aria-label="Toggle theme"
+            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
 
           {/* Resume Button */}
           <a
@@ -89,21 +85,8 @@ function Navbar({ sakuraEnabled = true, onToggleSakura }) {
           </a>
         </nav>
 
-        {/* Mobile Right Controls: Sakura Toggle + Theme Toggle + Menu Hamburger */}
-        <div className="flex items-center gap-1.5 sm:gap-2 md:hidden shrink-0">
-          {onToggleSakura && (
-            <button
-              onClick={onToggleSakura}
-              data-active={sakuraEnabled ? "true" : undefined}
-              className="nav-icon-btn p-2 rounded-full cursor-pointer"
-              aria-label="Toggle sakura rain"
-              aria-pressed={sakuraEnabled}
-              title={sakuraEnabled ? "Pause Sakura Rain" : "Enable Sakura Rain"}
-            >
-              <SakuraIcon className="w-4 h-4" />
-            </button>
-          )}
-
+        {/* Mobile Right Controls: Theme Toggle + Menu Hamburger */}
+        <div className="flex items-center gap-2 md:hidden shrink-0">
           <button
             onClick={toggleTheme}
             className="nav-icon-btn p-2 rounded-full cursor-pointer"

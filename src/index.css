@@ -167,7 +167,7 @@ body {
     box-shadow: none;
   }
 
-  /* Circular icon buttons (social links, theme toggle, sakura toggle, copy) */
+  /* Circular icon buttons (social links, theme toggle, copy) */
   .hero-btn-icon,
   .nav-icon-btn {
     border: 1px solid var(--icon-border);
