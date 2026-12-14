@@ -46,41 +46,41 @@ export default function Logo({
       <defs>
         {/* Background Gradient */}
         <linearGradient id={bgGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#8B5CF6" />
-          <stop offset="45%" stopColor="#7C3AED" />
-          <stop offset="100%" stopColor="#4F46E5" />
+          <stop offset="0%" stopColor="#DB2777" />
+          <stop offset="50%" stopColor="#BE185D" />
+          <stop offset="100%" stopColor="#831843" />
         </linearGradient>
 
         {/* Top Glow Overlay */}
         <radialGradient id={topGlowId} cx="50%" cy="15%" r="75%">
-          <stop offset="0%" stopColor="#DDD6FE" stopOpacity="0.35" />
-          <stop offset="50%" stopColor="#A78BFA" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#7C3AED" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FBCFE8" stopOpacity="0.32" />
+          <stop offset="50%" stopColor="#F472B6" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#BE185D" stopOpacity="0" />
         </radialGradient>
 
         {/* Premium Glass Rim Border */}
         <linearGradient id={rimBorderId} x1="15%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
-          <stop offset="40%" stopColor="#DDD6FE" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.12" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+          <stop offset="45%" stopColor="#FBCFE8" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#F472B6" stopOpacity="0.16" />
         </linearGradient>
 
         {/* Monogram Glyph Fill Gradient */}
         <linearGradient id={glyphGradId} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="100%" stopColor="#F1EDFF" />
+          <stop offset="100%" stopColor="#FFF1F6" />
         </linearGradient>
 
         {/* Code Bracket Gradient */}
         <linearGradient id={bracketGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#C4B5FD" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#A5B4FC" stopOpacity="0.75" />
+          <stop offset="0%" stopColor="#FBCFE8" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#F9A8D4" stopOpacity="0.78" />
         </linearGradient>
 
         {/* Sparkle Star Accent Gradient */}
         <linearGradient id={sparkleGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F472B6" />
-          <stop offset="100%" stopColor="#FB7185" />
+          <stop offset="0%" stopColor="#FFF1F5" />
+          <stop offset="100%" stopColor="#F9A8D4" />
         </linearGradient>
 
         {/* Drop Shadow Filter for Depth */}
@@ -89,8 +89,8 @@ export default function Logo({
             dx="0"
             dy="8"
             stdDeviation="12"
-            floodColor="#1E1B4B"
-            floodOpacity="0.4"
+            floodColor="#2D0718"
+            floodOpacity="0.45"
           />
         </filter>
       </defs>

@@ -1,5 +1,6 @@
 import { Award, ExternalLink, GraduationCap, CheckCircle } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import Reveal from "./Reveal";
 
 function About() {
   const { darkMode } = useTheme();
@@ -15,7 +16,7 @@ function About() {
       title: "Corporate Social Responsibility",
       organization: "IIT Kharagpur (NPTEL)",
       period: "September 2025",
-      link: "https://internalapp.nptel.ac.in/NOC/NOC25/SEM2/Ecertificates/110/noc25-mg139/Course/NPTEL25MG139S64360115909315531.pdf",
+      link: "https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/110/noc25-mg139/Course/NPTEL25MG139S64360115909315531.pdf",
     },
     {
       title: "NASA International Space Apps Challenge 2025",
@@ -26,22 +27,20 @@ function About() {
   ];
 
   return (
-    <section id="about" className={`py-16 md:py-24 px-6 border-b transition-colors duration-300 ${
-      darkMode ? "border-slate-800/80" : "border-[#E6E1F5]"
-    }`}>
+    <section id="about" className="py-16 md:py-24 px-6 border-b border-[var(--icon-border)] transition-colors duration-300">
       <div className="max-w-6xl mx-auto space-y-12">
-        
+
         <div>
-          <h2 className={`text-3xl font-extrabold mb-8 ${
-            darkMode ? "text-white" : "text-[#171721]"
-          }`}>About Me</h2>
+          <Reveal>
+            <h2 className={`text-3xl font-extrabold mb-8 ${darkMode ? "text-white" : "text-[#171721]"
+              }`}>About Me</h2>
+          </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* Editorial Body Text */}
-            <div className={`lg:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed font-normal ${
-              darkMode ? "text-slate-300" : "text-[#626274]"
-            }`}>
+            <Reveal className={`lg:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed font-normal ${darkMode ? "text-slate-300" : "text-[#626274]"
+              }`}>
               <p>
                 I’m a MERN & PERN Stack Developer with hands-on experience building scalable, secure, and user-friendly web applications. I specialize in JavaScript, React, Node.js, Express, Flask, PostgreSQL, and modern APIs.
               </p>
@@ -51,98 +50,97 @@ function About() {
               <p>
                 I enjoy solving real-world problems, learning new technologies, and building software products that create real impact.
               </p>
-            </div>
+            </Reveal>
 
             {/* Education Card Container */}
-            <div className={`lg:col-span-5 border rounded-3xl p-6 space-y-4 transition-colors ${
-              darkMode
-                ? "bg-slate-800/90 border-slate-700/80 shadow-xl shadow-purple-950/30"
-                : "bg-white/90 border-[#E6E1F5] shadow-xs"
-            }`}>
-              <div className="flex items-center gap-2 text-[#8B5CF6]">
-                <GraduationCap className="w-5 h-5 text-[#8B5CF6]" />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#8B5CF6]">
-                  Education
-                </h3>
-              </div>
-
-              <div>
-                <h4 className={`text-xl font-bold ${darkMode ? "text-white" : "text-[#171721]"}`}>
-                  B.Tech in Computer Science & Engineering
-                </h4>
-                <p className={`mt-1 font-semibold ${darkMode ? "text-slate-300" : "text-[#626274]"}`}>Sandip University</p>
-              </div>
-
-              <div className={`grid grid-cols-2 gap-4 pt-4 border-t text-sm ${
-                darkMode ? "border-slate-700/80" : "border-[#E6E1F5]"
+            <Reveal className="lg:col-span-5" delay={0.1}>
+              <div className={`info-card border rounded-3xl p-6 space-y-4 ${
+                darkMode
+                  ? "bg-slate-800/90 shadow-xl shadow-black/25"
+                  : "bg-white/90 shadow-xs"
               }`}>
-                <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase">Graduation Year</p>
-                  <p className={`font-bold mt-0.5 ${darkMode ? "text-white" : "text-[#171721]"}`}>2024 - 2028</p>
+                <div className="flex items-center gap-2 text-[var(--btn-bg)]">
+                  <GraduationCap className="w-5 h-5" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    Education
+                  </h3>
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase">CGPA</p>
-                  <p className="font-bold text-emerald-500 mt-0.5">8.43 / 10</p>
+                  <h4 className={`text-xl font-bold ${darkMode ? "text-white" : "text-[#171721]"}`}>
+                    B.Tech in Computer Science & Engineering
+                  </h4>
+                  <p className={`mt-1 font-semibold ${darkMode ? "text-slate-300" : "text-[#626274]"}`}>Sandip University</p>
                 </div>
 
-                <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase">Stream</p>
-                  <p className={`font-bold mt-0.5 ${darkMode ? "text-white" : "text-[#171721]"}`}>Computer Science</p>
-                </div>
+                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[var(--icon-border)] text-sm">
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase">Graduation Year</p>
+                    <p className={`font-bold mt-0.5 ${darkMode ? "text-white" : "text-[#171721]"}`}>2024 - 2028</p>
+                  </div>
 
-                <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase">Status</p>
-                  <p className={`font-bold mt-0.5 ${darkMode ? "text-white" : "text-[#171721]"}`}>Undergraduate</p>
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase">CGPA</p>
+                    <p className="font-bold text-emerald-500 mt-0.5">8.43 / 10</p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase">Stream</p>
+                    <p className={`font-bold mt-0.5 ${darkMode ? "text-white" : "text-[#171721]"}`}>Computer Science</p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase">Status</p>
+                    <p className={`font-bold mt-0.5 ${darkMode ? "text-white" : "text-[#171721]"}`}>Undergraduate</p>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
           </div>
         </div>
 
         {/* Certifications & Achievements Section */}
-        <div className={`pt-6 border-t ${darkMode ? "border-slate-800/80" : "border-[#E6E1F5]"}`}>
-          <div className="flex items-center gap-2 text-[#8B5CF6] mb-6">
-            <Award className="w-5 h-5 text-[#8B5CF6]" />
-            <h3 className={`text-xl font-extrabold ${darkMode ? "text-white" : "text-[#171721]"}`}>Certifications & Achievements</h3>
-          </div>
+        <div className="pt-6 border-t border-[var(--icon-border)]">
+          <Reveal>
+            <div className="flex items-center gap-2 text-[var(--btn-bg)] mb-6">
+              <Award className="w-5 h-5" />
+              <h3 className={`text-xl font-extrabold ${darkMode ? "text-white" : "text-[#171721]"}`}>Certifications & Achievements</h3>
+            </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {certifications.map((cert, index) => (
-              <div
-                key={index}
-                className={`border rounded-2xl p-5 flex flex-col justify-between space-y-4 transition-colors shadow-xs ${
-                  darkMode
-                    ? "bg-slate-800/90 border-slate-700/80 hover:border-violet-500"
-                    : "bg-white/90 border-[#E6E1F5] hover:border-[#A78BFA]"
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h4 className={`text-base font-bold leading-snug ${darkMode ? "text-white" : "text-[#171721]"}`}>
-                      {cert.title}
-                    </h4>
-                    <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
-                  </div>
-                  <p className="text-xs font-bold text-[#8B5CF6]">{cert.organization}</p>
-                  <p className="text-xs font-medium text-slate-400 mt-1">{cert.period}</p>
-                </div>
-
-                <a
-                  href={cert.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`inline-flex items-center gap-1.5 text-xs font-bold transition-colors pt-2 border-t ${
+              <Reveal key={index} delay={(index % 3) * 0.1} className="h-full">
+                <div
+                  className={`info-card h-full border rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-xs ${
                     darkMode
-                      ? "text-violet-400 hover:text-violet-300 border-slate-700/80"
-                      : "text-[#7C3AED] hover:text-[#6D28D9] border-[#E6E1F5]"
+                      ? "bg-slate-800/90"
+                      : "bg-white/90"
                   }`}
                 >
-                  <span>View Credential</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <h4 className={`text-base font-bold leading-snug ${darkMode ? "text-white" : "text-[#171721]"}`}>
+                        {cert.title}
+                      </h4>
+                      <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
+                    </div>
+                    <p className="text-xs font-bold text-[var(--btn-bg)]">{cert.organization}</p>
+                    <p className="text-xs font-medium text-slate-400 mt-1">{cert.period}</p>
+                  </div>
+
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-link inline-flex items-center gap-1.5 text-xs font-bold pt-2 border-t border-[var(--icon-border)] text-[var(--btn-bg)]"
+                  >
+                    <span>View Credential</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

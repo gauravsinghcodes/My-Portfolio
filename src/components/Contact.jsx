@@ -1,20 +1,21 @@
 import { useState } from "react";
-import { 
-  Mail, 
-  MapPin, 
-  Check, 
-  Copy, 
-  ExternalLink, 
-  User, 
-  Tag, 
-  MessageSquare, 
-  Send, 
-  Loader2, 
-  AlertCircle, 
+import {
+  Mail,
+  MapPin,
+  Check,
+  Copy,
+  ExternalLink,
+  User,
+  Tag,
+  MessageSquare,
+  Send,
+  Loader2,
+  AlertCircle,
   CheckCircle2
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "./Icons";
 import { useTheme } from "../context/ThemeContext";
+import Reveal from "./Reveal";
 
 function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -161,115 +162,105 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className={`py-16 md:py-24 px-6 border-b transition-colors duration-300 ${
-      darkMode ? "border-slate-800/80" : "border-[#E6E1F5]"
-    }`}>
+    <section id="contact" className="py-16 md:py-24 px-6 border-b border-[var(--icon-border)] transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
-        
+
         {/* Header */}
-        <div className="mb-12 text-left">
-          <h2 className={`text-3xl md:text-4xl font-extrabold mb-3 tracking-tight ${
-            darkMode ? "text-white" : "text-[#171721]"
-          }`}>
-            Get In Touch
-          </h2>
-          <p className={`text-sm md:text-base font-medium max-w-2xl ${
-            darkMode ? "text-slate-400" : "text-[#626274]"
-          }`}>
-            Have a project in mind or want to connect? Send a direct message using the form below or reach out via email and social channels.
-          </p>
-        </div>
+        <Reveal>
+          <div className="mb-12 text-left">
+            <h2 className={`text-3xl md:text-4xl font-extrabold mb-3 tracking-tight ${darkMode ? "text-white" : "text-[#171721]"
+              }`}>
+              Get In Touch
+            </h2>
+            <p className={`text-sm md:text-base font-medium max-w-2xl ${darkMode ? "text-slate-400" : "text-[#626274]"
+              }`}>
+              Have a project in mind or want to connect? Send a direct message using the form below or reach out via email and social channels.
+            </p>
+          </div>
+        </Reveal>
 
         {/* 2-Column Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Direct Info Cards & Badges */}
           <div className="lg:col-span-5 space-y-5">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
               Direct Contact Options
             </div>
 
-            {contactChannels.map((channel) => {
+            {contactChannels.map((channel, index) => {
               const IconComponent = channel.icon;
               return (
-                <div
-                  key={channel.id}
-                  className={`border rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300 ${
-                    darkMode
-                      ? "bg-slate-800/90 border-slate-700/80 hover:border-violet-500 hover:shadow-xl hover:shadow-purple-950/30"
-                      : "bg-white/90 border-[#E6E1F5] shadow-xs hover:border-[#A78BFA]"
-                  }`}
-                >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 shadow-2xs ${
-                      darkMode
-                        ? "bg-purple-950/50 text-purple-300 border-purple-800/60"
-                        : "bg-[#F1EDFF] text-[#7C3AED] border-[#E6E1F5]"
-                    }`}>
-                      <IconComponent className="w-5 h-5 text-[#7C3AED] dark:text-purple-300" />
+                <Reveal key={channel.id} delay={index * 0.1}>
+                  <div
+                    className={`info-card border rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${darkMode
+                      ? "bg-slate-800/90"
+                      : "bg-white/90 shadow-xs"
+                      }`}
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div className="accent-pill w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs">
+                        <IconComponent className="w-5 h-5" />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                          {channel.title}
+                        </p>
+                        <p className={`text-sm font-bold truncate mt-0.5 ${darkMode ? "text-white" : "text-[#171721]"
+                          }`}>
+                          {channel.value}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        {channel.title}
-                      </p>
-                      <p className={`text-sm font-bold truncate mt-0.5 ${
-                        darkMode ? "text-white" : "text-[#171721]"
-                      }`}>
-                        {channel.value}
-                      </p>
-                    </div>
-                  </div>
+                    <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+                      {channel.actionType === "copyEmail" && (
+                        <button
+                          onClick={handleCopyEmail}
+                          className="nav-icon-btn p-2.5 rounded-full cursor-pointer shadow-2xs"
+                          title="Copy Email"
+                          aria-label="Copy Email"
+                        >
+                          {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                        </button>
+                      )}
 
-                  <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-                    {channel.actionType === "copyEmail" && (
-                      <button
-                        onClick={handleCopyEmail}
-                        className={`p-2.5 rounded-full border transition-colors ${
-                          darkMode
-                            ? "bg-slate-900/60 border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-violet-300"
-                            : "bg-white/80 border-[#E6E1F5] text-[#626274] hover:bg-[#F1EDFF] hover:text-[#7C3AED] shadow-2xs"
-                        }`}
-                        title="Copy Email"
+                      <a
+                        href={channel.link}
+                        target={channel.actionType === "external" ? "_blank" : "_self"}
+                        rel={channel.actionType === "external" ? "noreferrer" : ""}
+                        className="btn-filled px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5"
                       >
-                        {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                      </button>
-                    )}
-
-                    <a
-                      href={channel.link}
-                      target={channel.actionType === "external" ? "_blank" : "_self"}
-                      rel={channel.actionType === "external" ? "noreferrer" : ""}
-                      className="px-4 py-2 rounded-full bg-gradient-to-r from-violet-600/90 via-purple-600/90 to-indigo-600/90 hover:from-violet-600 hover:via-purple-600 hover:to-indigo-600 text-white text-xs font-semibold border border-white/30 dark:border-violet-400/30 backdrop-blur-md shadow-[0_4px_16px_rgba(139,92,246,0.3)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.45)] transition-all duration-300 flex items-center gap-1.5 active:scale-95"
-                    >
-                      <span>{channel.linkText}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                        <span>{channel.linkText}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
 
             {/* Location Banner */}
-            <div className={`p-4 rounded-2xl border flex items-center gap-3 text-xs font-medium transition-colors ${
-              darkMode
-                ? "bg-slate-800/90 border-slate-700/80 text-slate-300"
-                : "bg-white/90 border-[#E6E1F5] text-[#626274] shadow-xs"
-            }`}>
-              <MapPin className="w-4 h-4 text-[#8B5CF6] shrink-0" />
-              <span>Location: <strong className={darkMode ? "text-white font-bold" : "text-[#171721] font-bold"}>India</strong> • Available for Full-Time, Remote & Contract Opportunities</span>
-            </div>
-            
+            <Reveal delay={0.3}>
+              <div className={`p-4 rounded-2xl border border-[var(--icon-border)] flex items-center gap-3 text-xs font-medium transition-colors ${darkMode
+                ? "bg-slate-800/90 text-slate-300"
+                : "bg-white/90 text-[#626274] shadow-xs"
+                }`}>
+                <MapPin className="w-4 h-4 text-[var(--btn-bg)] shrink-0" />
+                <span>Location: <strong className={darkMode ? "text-white font-bold" : "text-[#171721] font-bold"}>India</strong> • Available for Full-Time, Remote & Contract Opportunities</span>
+              </div>
+            </Reveal>
+
           </div>
 
           {/* Right Column: Interactive SMTP Contact Form */}
-          <div className="lg:col-span-7">
-            <div className={`border rounded-3xl p-6 sm:p-8 relative overflow-hidden transition-all duration-300 ${
-              darkMode
-                ? "bg-slate-800/95 border-slate-700/80 shadow-2xl shadow-purple-950/20"
-                : "bg-white border-[#E6E1F5] shadow-xl shadow-purple-900/5"
-            }`}>
-              
+          <Reveal className="lg:col-span-7" delay={0.1}>
+            <div className={`border border-[var(--icon-border)] rounded-3xl p-6 sm:p-8 relative overflow-hidden transition-all duration-300 ${darkMode
+              ? "bg-slate-800/95 shadow-2xl shadow-black/25"
+              : "bg-white shadow-xl shadow-black/5"
+              }`}>
+
               {/* Form Heading */}
               <div className="mb-6 flex items-center justify-between">
                 <div>
@@ -280,7 +271,7 @@ function Contact() {
                     Fill in your details below to deliver an instant email.
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-2xl bg-violet-600/10 dark:bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-600 dark:text-violet-400">
+                <div className="accent-pill w-10 h-10 rounded-2xl flex items-center justify-center">
                   <Mail className="w-5 h-5" />
                 </div>
               </div>
@@ -294,7 +285,7 @@ function Contact() {
                     <p className="mt-0.5">{serverMsg}</p>
                     <button
                       onClick={() => setStatus("idle")}
-                      className="mt-2 text-xs font-semibold underline hover:opacity-80 transition-opacity"
+                      className="text-link mt-2 text-xs font-semibold cursor-pointer"
                     >
                       Send another message
                     </button>
@@ -310,9 +301,9 @@ function Contact() {
                     <p className="mt-1 text-xs leading-relaxed text-rose-700 dark:text-rose-300">{serverMsg}</p>
                     {missingCreds && (
                       <div className="mt-3">
-                        <a 
+                        <a
                           href={`mailto:${emailAddress}?subject=${encodeURIComponent(formData.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(formData.message)}`}
-                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs transition-all shadow-sm hover:shadow-md active:scale-95"
+                          className="btn-filled inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-semibold text-xs"
                         >
                           <Mail className="w-3.5 h-3.5" />
                           <span>Send directly via Email Client</span>
@@ -326,14 +317,13 @@ function Contact() {
 
               {/* SMTP Form */}
               <form onSubmit={handleSubmit} className="space-y-5">
-                
+
                 {/* Row: Name & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {/* Name Input */}
                   <div>
-                    <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${
-                      darkMode ? "text-slate-300" : "text-slate-700"
-                    }`}>
+                    <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${darkMode ? "text-slate-300" : "text-slate-700"
+                      }`}>
                       Your Name <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative">
@@ -347,13 +337,12 @@ function Contact() {
                         onChange={handleChange}
                         placeholder="Your Name"
                         disabled={status === "submitting"}
-                        className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium transition-all outline-none ${
-                          errors.name
-                            ? "border-rose-500 ring-2 ring-rose-500/20"
-                            : darkMode
-                              ? "bg-slate-900/60 border-slate-700 text-white placeholder-slate-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
-                              : "bg-slate-50/70 border-[#E6E1F5] text-slate-900 placeholder-slate-400 focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-500/20"
-                        }`}
+                        className={`form-input w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium ${errors.name
+                          ? "border-rose-500 ring-2 ring-rose-500/20"
+                          : darkMode
+                            ? "bg-slate-900/60 text-white placeholder-slate-500"
+                            : "bg-slate-50/70 text-slate-900 placeholder-slate-400"
+                          }`}
                       />
                     </div>
                     {errors.name && (
@@ -363,9 +352,8 @@ function Contact() {
 
                   {/* Email Input */}
                   <div>
-                    <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${
-                      darkMode ? "text-slate-300" : "text-slate-700"
-                    }`}>
+                    <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${darkMode ? "text-slate-300" : "text-slate-700"
+                      }`}>
                       Your Email <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative">
@@ -379,13 +367,12 @@ function Contact() {
                         onChange={handleChange}
                         placeholder="your@example.com"
                         disabled={status === "submitting"}
-                        className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium transition-all outline-none ${
-                          errors.email
-                            ? "border-rose-500 ring-2 ring-rose-500/20"
-                            : darkMode
-                              ? "bg-slate-900/60 border-slate-700 text-white placeholder-slate-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
-                              : "bg-slate-50/70 border-[#E6E1F5] text-slate-900 placeholder-slate-400 focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-500/20"
-                        }`}
+                        className={`form-input w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium ${errors.email
+                          ? "border-rose-500 ring-2 ring-rose-500/20"
+                          : darkMode
+                            ? "bg-slate-900/60 text-white placeholder-slate-500"
+                            : "bg-slate-50/70 text-slate-900 placeholder-slate-400"
+                          }`}
                       />
                     </div>
                     {errors.email && (
@@ -396,9 +383,8 @@ function Contact() {
 
                 {/* Subject Input */}
                 <div>
-                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${
-                    darkMode ? "text-slate-300" : "text-slate-700"
-                  }`}>
+                  <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${darkMode ? "text-slate-300" : "text-slate-700"
+                    }`}>
                     Subject
                   </label>
                   <div className="relative">
@@ -412,11 +398,10 @@ function Contact() {
                       onChange={handleChange}
                       placeholder="Project Inquiry / Job Opportunity"
                       disabled={status === "submitting"}
-                      className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium transition-all outline-none ${
-                        darkMode
-                          ? "bg-slate-900/60 border-slate-700 text-white placeholder-slate-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
-                          : "bg-slate-50/70 border-[#E6E1F5] text-slate-900 placeholder-slate-400 focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-500/20"
-                      }`}
+                      className={`form-input w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium ${darkMode
+                        ? "bg-slate-900/60 text-white placeholder-slate-500"
+                        : "bg-slate-50/70 text-slate-900 placeholder-slate-400"
+                        }`}
                     />
                   </div>
                 </div>
@@ -424,9 +409,8 @@ function Contact() {
                 {/* Message Textarea */}
                 <div>
                   <div className="flex justify-between items-center mb-2">
-                    <label className={`block text-xs font-bold uppercase tracking-wider ${
-                      darkMode ? "text-slate-300" : "text-slate-700"
-                    }`}>
+                    <label className={`block text-xs font-bold uppercase tracking-wider ${darkMode ? "text-slate-300" : "text-slate-700"
+                      }`}>
                       Message <span className="text-rose-500">*</span>
                     </label>
                     <span className="text-[11px] font-medium text-slate-400">
@@ -444,13 +428,12 @@ function Contact() {
                       onChange={handleChange}
                       placeholder="Hi Gaurav, I'd like to talk about..."
                       disabled={status === "submitting"}
-                      className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium transition-all outline-none resize-none ${
-                        errors.message
-                          ? "border-rose-500 ring-2 ring-rose-500/20"
-                          : darkMode
-                            ? "bg-slate-900/60 border-slate-700 text-white placeholder-slate-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
-                            : "bg-slate-50/70 border-[#E6E1F5] text-slate-900 placeholder-slate-400 focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-500/20"
-                      }`}
+                      className={`form-input w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium resize-none ${errors.message
+                        ? "border-rose-500 ring-2 ring-rose-500/20"
+                        : darkMode
+                          ? "bg-slate-900/60 text-white placeholder-slate-500"
+                          : "bg-slate-50/70 text-slate-900 placeholder-slate-400"
+                        }`}
                     />
                   </div>
                   {errors.message && (
@@ -462,16 +445,16 @@ function Contact() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:via-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-[0_6px_24px_rgba(139,92,246,0.35)] hover:shadow-[0_8px_30px_rgba(139,92,246,0.5)] transition-all duration-300 flex items-center justify-center gap-2.5 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                  className="btn-filled w-full py-3.5 px-6 rounded-2xl font-bold text-sm flex items-center justify-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {status === "submitting" ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                       <span>Sending Email ...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 text-white" />
+                      <Send className="w-4 h-4" />
                       <span>Send Email</span>
                     </>
                   )}
@@ -480,7 +463,7 @@ function Contact() {
               </form>
 
             </div>
-          </div>
+          </Reveal>
 
         </div>
 

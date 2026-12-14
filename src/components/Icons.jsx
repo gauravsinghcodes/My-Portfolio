@@ -40,3 +40,22 @@ export function InstagramIcon({ className = "w-5 h-5" }) {
     </svg>
   );
 }
+
+export function SakuraIcon({ className = "w-4 h-4" }) {
+  const petalPath =
+    "M 12 9.8 C 9.4 7.6 8.8 4.4 10.2 2.4 C 11 2.2 11.6 3.1 12 4.1 C 12.4 3.1 13 2.2 13.8 2.4 C 15.2 4.4 14.6 7.6 12 9.8 Z";
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      {[0, 72, 144, 216, 288].map((deg) => (
+        <path key={deg} d={petalPath} transform={`rotate(${deg} 12 12)`} />
+      ))}
+      <circle cx="12" cy="12" r="1.4" opacity="0.7" />
+    </svg>
+  );
+}

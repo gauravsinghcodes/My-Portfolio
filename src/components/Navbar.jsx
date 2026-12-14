@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, ExternalLink, Sun, Moon } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { SakuraIcon } from "./Icons";
 
-function Navbar() {
+function Navbar({ sakuraEnabled = true, onToggleSakura }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const { darkMode, toggleTheme } = useTheme();
 
-  const resumeUrl = "https://drive.google.com/file/d/1mZH7eMib8UF9LvaM5Z45BQ4PjgHsrigB/view?usp=drive_link";
+  const resumeUrl = "https://drive.google.com/file/d/16HAzU3AO9Q4pjQdm9iEPtFSTXM5OMBKR/view?usp=drive_link";
 
   const navLinks = [
     { name: "About", href: "#about" },
@@ -16,14 +18,33 @@ function Navbar() {
     { name: "Contact", href: "#contact" },
   ];
 
+  useEffect(() => {
+    const sectionIds = ["home", "about", "skills", "experience", "projects", "contact"];
+    const handleScroll = () => {
+      const scrollMarker = window.scrollY + 120;
+      let current = "";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollMarker) {
+          current = id === "home" ? "" : `#${id}`;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${darkMode ? "bg-[#0e0e17]/80 border-violet-950/60 text-[#F8FAFC]" : "bg-[#F7F7FA]/85 border-[#E6E1F5] text-[#171721]"
+    <header className={`sticky top-0 z-50 backdrop-blur-md border-b border-[var(--icon-border)] transition-colors duration-300 ${darkMode ? "bg-[#0e0e17]/80 text-[#F8FAFC]" : "bg-[#F7F7FA]/85 text-[#171721]"
       }`}>
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
 
         {/* Website Logo & Brand Name */}
-        <a href="#home" className="flex items-center gap-2.5 group">
-          <span className={`text-base font-extrabold tracking-tight transition-colors ${darkMode ? "text-white group-hover:text-[#A78BFA]" : "text-[#171721] group-hover:text-[#7C3AED]"
+        <a href="#home" className="flex items-center gap-2.5 group shrink-0">
+          <span className={`text-base font-extrabold tracking-tight whitespace-nowrap transition-colors duration-200 group-hover:text-[var(--btn-bg)] ${darkMode ? "text-white" : "text-[#171721]"
             }`}>
             Gaurav Singh
           </span>
@@ -35,46 +56,57 @@ function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className={`text-xs font-semibold uppercase tracking-wider transition-colors ${darkMode ? "text-slate-300 hover:text-[#A78BFA]" : "text-[#626274] hover:text-[#7C3AED]"
+              data-active={activeSection === link.href ? "true" : undefined}
+              className={`nav-link text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-slate-300" : "text-[#626274]"
                 }`}
             >
               {link.name}
             </a>
           ))}
 
-          {/* Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className={`p-2.5 rounded-full transition-all active:scale-95 border ${darkMode
-                ? "bg-slate-800/80 border-slate-700 text-amber-400 hover:bg-slate-700"
-                : "bg-white border-[#E6E1F5] text-[#626274] hover:text-[#7C3AED] hover:bg-[#F1EDFF] shadow-2xs"
-              }`}
-            aria-label="Toggle theme"
-            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          >
-            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
+          <div className="flex items-center gap-2.5">
+
+            {/* Theme Toggle Button */}
+            <button
+              onClick={toggleTheme}
+              className="nav-icon-btn p-2.5 rounded-full cursor-pointer"
+              aria-label="Toggle theme"
+              title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          </div>
 
           {/* Resume Button */}
           <a
             href={resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="px-5 py-2 text-xs font-semibold rounded-full bg-gradient-to-r from-violet-600/90 via-purple-600/90 to-indigo-600/90 hover:from-violet-600 hover:via-purple-600 hover:to-indigo-600 text-white border border-white/30 dark:border-violet-400/30 backdrop-blur-md shadow-[0_8px_25px_rgba(139,92,246,0.35)] hover:shadow-[0_10px_30px_rgba(139,92,246,0.5)] transition-all duration-300 flex items-center gap-1.5 active:scale-95"
+            className="navbar-btn-resume px-5 py-2 text-xs font-semibold rounded-full flex items-center gap-1.5"
           >
             <span>Resume</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </nav>
 
-        {/* Mobile Right Controls: Theme Toggle + Menu Hamburger */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Mobile Right Controls: Sakura Toggle + Theme Toggle + Menu Hamburger */}
+        <div className="flex items-center gap-1.5 sm:gap-2 md:hidden shrink-0">
+          {onToggleSakura && (
+            <button
+              onClick={onToggleSakura}
+              data-active={sakuraEnabled ? "true" : undefined}
+              className="nav-icon-btn p-2 rounded-full cursor-pointer"
+              aria-label="Toggle sakura rain"
+              aria-pressed={sakuraEnabled}
+              title={sakuraEnabled ? "Pause Sakura Rain" : "Enable Sakura Rain"}
+            >
+              <SakuraIcon className="w-4 h-4" />
+            </button>
+          )}
+
           <button
             onClick={toggleTheme}
-            className={`p-2 rounded-full border transition-all ${darkMode
-                ? "bg-slate-800 border-slate-700 text-amber-400"
-                : "bg-white border-[#E6E1F5] text-[#626274] shadow-2xs"
-              }`}
+            className="nav-icon-btn p-2 rounded-full cursor-pointer"
             aria-label="Toggle theme"
           >
             {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -82,7 +114,7 @@ function Navbar() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-lg transition-colors ${darkMode ? "text-slate-300 hover:bg-slate-800" : "text-[#626274] hover:bg-[#F1EDFF]"
+            className={`p-2 rounded-lg transition-colors duration-200 cursor-pointer hover:text-[var(--btn-bg)] hover:bg-[var(--btn-tint)] ${darkMode ? "text-slate-300" : "text-[#626274]"
               }`}
             aria-label="Toggle Navigation"
           >
@@ -93,29 +125,32 @@ function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className={`md:hidden border-b px-6 py-4 space-y-3 shadow-lg ${darkMode ? "bg-[#0e0e17] border-slate-800" : "bg-[#F7F7FA] border-[#E6E1F5]"
+        <div className={`md:hidden border-b border-[var(--icon-border)] px-6 py-4 space-y-3 shadow-lg ${darkMode ? "bg-[#0e0e17]" : "bg-[#F7F7FA]"
           }`}>
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`block py-1 text-sm font-bold transition-colors ${darkMode ? "text-slate-200 hover:text-[#A78BFA]" : "text-[#171721] hover:text-[#7C3AED]"
+              data-active={activeSection === link.href ? "true" : undefined}
+              className={`nav-link inline-block py-1 text-sm font-bold mr-6 ${darkMode ? "text-slate-200" : "text-[#171721]"
                 }`}
             >
               {link.name}
             </a>
           ))}
-          <a
-            href={resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
-            className="inline-flex items-center gap-1.5 text-[#7C3AED] font-extrabold text-sm pt-2"
-          >
-            <span>View Resume</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          <div className="pt-2">
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-link inline-flex items-center gap-1.5 text-[var(--btn-bg)] font-extrabold text-sm"
+            >
+              <span>View Resume</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       )}
     </header>

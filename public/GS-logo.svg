@@ -2,46 +2,46 @@
   <defs>
     <!-- Background Gradient -->
     <linearGradient id="gs-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6" />
-      <stop offset="45%" stop-color="#7C3AED" />
-      <stop offset="100%" stop-color="#4F46E5" />
+      <stop offset="0%" stop-color="#DB2777" />
+      <stop offset="50%" stop-color="#BE185D" />
+      <stop offset="100%" stop-color="#831843" />
     </linearGradient>
 
     <!-- Top Glow Overlay -->
     <radialGradient id="gs-top-glow" cx="50%" cy="15%" r="75%">
-      <stop offset="0%" stop-color="#DDD6FE" stop-opacity="0.35" />
-      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FBCFE8" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#F472B6" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#BE185D" stop-opacity="0" />
     </radialGradient>
 
     <!-- Premium Glass Rim Border -->
     <linearGradient id="gs-rim-border" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
-      <stop offset="40%" stop-color="#DDD6FE" stop-opacity="0.25" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12" />
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="45%" stop-color="#FBCFE8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.16" />
     </linearGradient>
 
     <!-- Monogram Fill Gradient -->
     <linearGradient id="gs-glyph-grad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#F1EDFF" />
+      <stop offset="100%" stop-color="#FFF1F6" />
     </linearGradient>
 
     <!-- Code Bracket Gradient -->
     <linearGradient id="gs-bracket-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#A5B4FC" stop-opacity="0.75" />
+      <stop offset="0%" stop-color="#FBCFE8" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#F9A8D4" stop-opacity="0.78" />
     </linearGradient>
 
     <!-- Sparkle Star Accent Gradient -->
     <linearGradient id="gs-sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F472B6" />
-      <stop offset="100%" stop-color="#FB7185" />
+      <stop offset="0%" stop-color="#FFF1F5" />
+      <stop offset="100%" stop-color="#F9A8D4" />
     </linearGradient>
 
     <!-- Drop Shadow Filter for Glyph Depth -->
     <filter id="gs-shadow" x="-10%" y="-10%" width="125%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.4" />
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2D0718" flood-opacity="0.45" />
     </filter>
   </defs>
 

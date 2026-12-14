@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -5,6 +7,51 @@ import nodemailer from 'nodemailer'
 import dotenv from 'dotenv'
 
 dotenv.config()
+
+const DEFAULT_SITE_URL = 'https://your-domain.com'
+
+function resolveSiteUrl() {
+  const raw = (
+    process.env.VITE_SITE_URL ||
+    process.env.SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : '') ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '')
+  ).trim()
+
+  if (!raw) return DEFAULT_SITE_URL
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
+  return withProtocol.replace(/\/+$/, '')
+}
+
+function seoSiteUrlPlugin() {
+  let outDir = 'dist'
+  return {
+    name: 'seo-site-url-plugin',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    transformIndexHtml(html) {
+      const siteUrl = resolveSiteUrl()
+      return siteUrl === DEFAULT_SITE_URL
+        ? html
+        : html.replaceAll(DEFAULT_SITE_URL, siteUrl)
+    },
+    closeBundle() {
+      const siteUrl = resolveSiteUrl()
+      if (siteUrl === DEFAULT_SITE_URL) return
+
+      for (const fileName of ['sitemap.xml', 'robots.txt']) {
+        const filePath = path.join(outDir, fileName)
+        if (fs.existsSync(filePath)) {
+          const content = fs.readFileSync(filePath, 'utf8')
+          fs.writeFileSync(filePath, content.replaceAll(DEFAULT_SITE_URL, siteUrl), 'utf8')
+        }
+      }
+    },
+  }
+}
 
 function smtpServerPlugin() {
   return {
@@ -201,5 +248,5 @@ function smtpServerPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), smtpServerPlugin()],
+  plugins: [react(), tailwindcss(), smtpServerPlugin(), seoSiteUrlPlugin()],
 })
