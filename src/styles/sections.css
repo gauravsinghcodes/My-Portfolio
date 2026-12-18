@@ -1,0 +1,115 @@
+.tech-list li {
+  color: var(--muted);
+  background: var(--soft);
+  font-size: .78rem;
+  font-weight: 500;
+  border-radius: .45rem;
+  padding: .26rem .63rem;
+}
+
+.job, .contact-grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: start;
+  gap: 2rem 7%;
+}
+
+.job + .job {
+  border-top: 1px solid var(--line);
+  margin-top: 2.25rem;
+  padding-top: 2.25rem;
+}
+
+.job img {
+  width: 86px;
+  height: 54px;
+  background: white;
+  border: 1px solid #e8e5e5;
+  padding: .5rem;
+  object-fit: contain;
+  border-radius: .7rem;
+}
+
+.job-role {
+  margin: 1.25rem 0 .4rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.job-project {
+  align-self: center;
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+  border-left: 1px solid var(--line);
+}
+
+.job-project-type {
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.job-project h4 {
+  margin: .4rem 0 .8rem;
+  font: 800 clamp(1.4rem, 2vw, 1.75rem)/1.25 var(--display);
+  letter-spacing: -.04em;
+}
+
+.job-project .text-link { min-height: 40px; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.7rem 3rem;
+}
+
+.skills-grid h3 { margin: .8rem 0 .45rem; }
+.skills-grid svg { color: var(--accent); }
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.skill-list li { white-space: nowrap; }
+
+.contact-grid h2 { margin-bottom: 1.5rem; }
+.contact-grid { grid-template-columns: 1fr 1.3fr; }
+
+label {
+  display: block;
+  font-size: .9rem;
+  font-weight: 500;
+  margin-bottom: .4rem;
+}
+
+input, textarea {
+  width: 100%;
+  display: block;
+  background-color: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: .7rem;
+  padding: .7rem .85rem;
+}
+
+textarea { min-height: 8rem; resize: vertical; }
+[aria-invalid="true"] { border-color: var(--accent); }
+.field-error { margin-top: .35rem; font-size: .825rem; color: var(--accent); }
+
+@media (max-width: 850px) {
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .job, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .job { gap: 1.5rem; }
+  .job-project { padding-left: 0; border-left: 0; }
+}
+
+@media (max-width: 520px) {
+  .skills-grid { grid-template-columns: 1fr; gap: 1.65rem; }
+  .skills-grid > li { display: grid; grid-template-columns: 1.75rem 1fr; gap: .45rem .75rem; }
+  .skills-grid h3 { margin: 0; }
+  .skill-list { grid-column: 2; }
+}

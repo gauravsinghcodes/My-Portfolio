@@ -1,0 +1,160 @@
+main #projects { padding-top: clamp(2.75rem, 3.7vw, 3.5rem); }
+
+.projects-scroll {
+  --columns: 3;
+  --gap: 1.6rem;
+}
+
+.projects-heading { margin-bottom: 2.1rem; }
+
+.project-grid {
+  display: grid;
+  gap: 3rem var(--gap);
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.project { display: flex; flex-direction: column; }
+.project p { margin: .65rem 0 1.1rem; font-size: .95rem; }
+.preview {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.5;
+  border-radius: 1.05rem;
+  margin-bottom: 1.4rem;
+  display: grid;
+  place-items: center;
+  background: #ede9e4;
+  cursor: zoom-in;
+}
+
+.bookified { background: linear-gradient(130deg, #fde4b8, #f8d3a0); }
+.project-management { background: linear-gradient(130deg, #e1efda, #a9ceb5); }
+.realtime-chat { background: linear-gradient(130deg, #f0ebcf, #d6cd9d); }
+.dark .preview {
+  background: linear-gradient(130deg, color-mix(in srgb, var(--accent) 24%, var(--surface)), var(--soft));
+}
+
+.preview-window {
+  display: block;
+  width: 88%;
+  border-radius: 7px;
+  box-shadow: 0 10px 18px -6px #18101f47;
+  overflow: hidden;
+  transition: transform .35s ease;
+}
+
+.preview-window img { width: 100%; }
+
+.realtime-chat .preview-window {
+  width: 62%;
+  aspect-ratio: 1.36;
+  position: relative;
+}
+
+.realtime-chat img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 347%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.expand {
+  position: absolute;
+  right: .85rem;
+  bottom: .85rem;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.preview:hover .preview-window { transform: scale(1.045); }
+.preview:is(:hover, :focus-visible) .expand { opacity: 1; }
+html:has(dialog[open]) { overflow: hidden; }
+.screenshot { width: min(94%, 1180px); background: var(--surface); color: var(--ink); margin: auto; border-radius: 1rem; }
+.screenshot::backdrop { background: #0e0916cc; }
+.screenshot img { width: 100%; max-height: 78dvh; object-fit: contain; }
+
+@media (max-width: 960px) {
+  .projects-scroll { --columns: 2; }
+}
+
+@media (max-width: 640px) {
+  .projects-scroll { --columns: 1; }
+  .projects-heading { margin-bottom: 1.5rem; font-size: clamp(1.8rem, 8.2vw, 2.2rem); }
+}
+
+@keyframes scroll-projects {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--travel))); }
+}
+
+/* Keep the normal grid for reduced motion, short screens and older browsers. */
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    main #projects {
+      container-type: inline-size;
+      padding-block: 0;
+    }
+
+    .projects-scroll {
+      --step: calc((100cqw + var(--gap)) / var(--columns));
+      --travel: max(0px, (var(--count) - var(--columns)) * var(--step));
+      view-timeline: --projects block;
+      view-timeline-inset: var(--header) calc(100% - 100svh);
+    }
+
+    /* One pixel of vertical scroll for each pixel of horizontal overflow. */
+    .projects-scroll::after {
+      content: "";
+      display: block;
+      height: var(--travel);
+    }
+
+    .projects-pin {
+      position: sticky;
+      top: var(--header);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100svh - var(--header));
+      overflow: clip;
+      overflow-clip-margin: 8px;
+    }
+
+    .project-grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(var(--step) - var(--gap));
+      animation: scroll-projects linear both;
+      animation-timeline: --projects;
+      animation-range: contain;
+    }
+
+    .projects-heading { margin-bottom: clamp(1rem, 4svh, 2.1rem); }
+    .preview { max-height: 29svh; }
+    .preview-window { max-width: 45svh; }
+    .realtime-chat .preview-window { max-width: 32svh; }
+
+    @media (max-height: 720px) {
+      .projects-heading { margin-bottom: 1rem; }
+      .preview { margin-bottom: 1rem; }
+      .project p { margin: .5rem 0 .8rem; line-height: 1.5; }
+      .project > div { padding-top: 1rem; }
+    }
+
+    @media (max-height: 650px) {
+      .preview { max-height: 24svh; }
+      .preview-window { max-width: 39svh; }
+      .realtime-chat .preview-window { max-width: 27svh; }
+      .project .tech-list li { padding: .18rem .48rem; }
+    }
+  }
+}

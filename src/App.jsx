@@ -1,54 +1,36 @@
-import { useEffect } from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import SakuraRain from "./components/SakuraRain";
-import { ThemeProvider, useTheme } from "./context/ThemeContext";
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import Hero from './sections/Hero'
+import About from './sections/About'
+import Projects from './sections/Projects'
+import Experience from './sections/Experience'
+import Skills from './sections/Skills'
+import Certifications from './sections/Certifications'
+import Contact from './sections/Contact'
 
-function MainContent() {
-  const { darkMode } = useTheme();
+const sections = [
+  { id: 'home', label: 'Home', Component: Hero },
+  { id: 'about', label: 'About', Component: About },
+  { id: 'projects', label: 'Projects', Component: Projects },
+  { id: 'experience', label: 'Experience', Component: Experience },
+  { id: 'skills', label: 'Skills', Component: Skills },
+  { id: 'certifications', label: 'Certifications', Component: Certifications },
+  { id: 'contact', label: 'Contact', Component: Contact },
+]
 
-  useEffect(() => {
-    const syncVisibility = () => {
-      document.documentElement.classList.toggle("tab-hidden", document.hidden);
-    };
-    syncVisibility();
-    document.addEventListener("visibilitychange", syncVisibility);
-    return () => {
-      document.removeEventListener("visibilitychange", syncVisibility);
-      document.documentElement.classList.remove("tab-hidden");
-    };
-  }, []);
-
+export default function App() {
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${darkMode ? "bg-[#0e0e17] text-[#F8FAFC]" : "bg-[#F7F7FA] text-[#171721]"
-      }`}>
-      <SakuraRain />
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contact />
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Navbar sections={sections} />
+      <main id="main" className="container-width">
+        {sections.map(({ id, Component }) => (
+          <section key={id} id={id} aria-labelledby={`${id}-title`}>
+            <Component />
+          </section>
+        ))}
       </main>
       <Footer />
-    </div>
-  );
+    </>
+  )
 }
-
-function App() {
-  return (
-    <ThemeProvider>
-      <MainContent />
-    </ThemeProvider>
-  );
-}
-
-export default App;

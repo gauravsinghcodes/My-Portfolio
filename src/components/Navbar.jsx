@@ -1,143 +1,111 @@
-import { useEffect, useState } from "react";
-import { Menu, X, ExternalLink, Sun, Moon } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { profile } from '../data/profile'
 
-function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-  const { darkMode, toggleTheme } = useTheme();
+function ThemeButton() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
 
-  const resumeUrl = "https://drive.google.com/file/d/16HAzU3AO9Q4pjQdm9iEPtFSTXM5OMBKR/view?usp=drive_link";
+  function toggleTheme() {
+    const root = document.documentElement
+    const next = root.classList.toggle('dark')
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim()
+    setDark(next)
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light')
+    } catch {
+      // The theme still works when the browser blocks storage.
+    }
+  }
 
-  const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-  ];
-
-  useEffect(() => {
-    const sectionIds = ["home", "about", "skills", "experience", "projects", "contact"];
-    const handleScroll = () => {
-      const scrollMarker = window.scrollY + 120;
-      let current = "";
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollMarker) {
-          current = id === "home" ? "" : `#${id}`;
-        }
-      }
-      setActiveSection(current);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
   return (
-    <header className={`sticky top-0 z-50 backdrop-blur-md border-b border-[var(--icon-border)] transition-colors duration-300 ${darkMode ? "bg-[#0e0e17]/80 text-[#F8FAFC]" : "bg-[#F7F7FA]/85 text-[#171721]"
-      }`}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-
-        {/* Website Logo & Brand Name */}
-        <a href="#home" className="flex items-center gap-2.5 group shrink-0">
-          <span className={`text-base font-extrabold tracking-tight whitespace-nowrap transition-colors duration-200 group-hover:text-[var(--btn-bg)] ${darkMode ? "text-white" : "text-[#171721]"
-            }`}>
-            Gaurav Singh
-          </span>
-        </a>
-
-        {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              data-active={activeSection === link.href ? "true" : undefined}
-              className={`nav-link text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-slate-300" : "text-[#626274]"
-                }`}
-            >
-              {link.name}
-            </a>
-          ))}
-
-          {/* Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className="nav-icon-btn p-2.5 rounded-full cursor-pointer"
-            aria-label="Toggle theme"
-            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          >
-            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          {/* Resume Button */}
-          <a
-            href={resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="navbar-btn-resume px-5 py-2 text-xs font-semibold rounded-full flex items-center gap-1.5"
-          >
-            <span>Resume</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </nav>
-
-        {/* Mobile Right Controls: Theme Toggle + Menu Hamburger */}
-        <div className="flex items-center gap-2 md:hidden shrink-0">
-          <button
-            onClick={toggleTheme}
-            className="nav-icon-btn p-2 rounded-full cursor-pointer"
-            aria-label="Toggle theme"
-          >
-            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-lg transition-colors duration-200 cursor-pointer hover:text-[var(--btn-bg)] hover:bg-[var(--btn-tint)] ${darkMode ? "text-slate-300" : "text-[#626274]"
-              }`}
-            aria-label="Toggle Navigation"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className={`md:hidden border-b border-[var(--icon-border)] px-6 py-4 space-y-3 shadow-lg ${darkMode ? "bg-[#0e0e17]" : "bg-[#F7F7FA]"
-          }`}>
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              data-active={activeSection === link.href ? "true" : undefined}
-              className={`nav-link inline-block py-1 text-sm font-bold mr-6 ${darkMode ? "text-slate-200" : "text-[#171721]"
-                }`}
-            >
-              {link.name}
-            </a>
-          ))}
-          <div className="pt-2">
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-link inline-flex items-center gap-1.5 text-[var(--btn-bg)] font-extrabold text-sm"
-            >
-              <span>View Resume</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
-  );
+    <button className="icon-button" onClick={toggleTheme} aria-label={label} title={label}>
+      {dark ? <Sun size={21} /> : <Moon size={21} />}
+    </button>
+  )
 }
 
-export default Navbar;
+function useScrollNavigation(sections) {
+  const [current, setCurrent] = useState(sections[0].id)
+  const progressRef = useRef(null)
+
+  useEffect(() => {
+    const elements = sections.map(({ id }) => document.getElementById(id))
+    function update() {
+      const root = document.documentElement
+      const distance = root.scrollHeight - root.clientHeight
+      const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0
+      const atBottom = distance > 0 && Math.ceil(window.scrollY) >= distance
+      const active = atBottom ? elements.at(-1) : elements.findLast(el => el.getBoundingClientRect().top <= 120)
+      progressRef.current.style.transform = `scaleX(${atBottom ? 1 : fraction})`
+      setCurrent(active?.id ?? sections[0].id)
+    }
+
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [sections])
+
+  return { current, progressRef }
+}
+
+export default function Navbar({ sections }) {
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef(null)
+  const { current, progressRef } = useScrollNavigation(sections)
+
+  function closeMenu() {
+    setOpen(false)
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape' && open) {
+      closeMenu()
+      menuButton.current.focus()
+    }
+  }
+
+  return (
+    <header className="site-header" onKeyDown={onKeyDown}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu()
+      }}
+    >
+      <div className="container-width header-inner">
+        <a className="wordmark" href="#home" onClick={closeMenu} aria-label={`${profile.name} home`}>
+          GS
+        </a>
+        <button className="icon-button menu-toggle" ref={menuButton}
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="navigation" className="navigation" data-open={open} aria-label="Main">
+          {sections.map(({ id, label }) => (
+            <a href={`#${id}`} key={id} onClick={closeMenu}
+              aria-current={current === id ? 'location' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="header-actions flex items-center gap-2 sm:gap-5">
+          <ThemeButton />
+          <a className="button resume" href={profile.resume} target="_blank" rel="noreferrer" onClick={closeMenu}>
+            Resume <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </div>
+      {open && <div className="menu-backdrop" aria-hidden="true" onClick={closeMenu} />}
+      <span ref={progressRef} className="scroll-progress" aria-hidden="true" />
+    </header>
+  )
+}

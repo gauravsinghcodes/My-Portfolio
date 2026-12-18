@@ -22,13 +22,10 @@ export default defineConfig([
     },
   },
   {
-    files: ['server.js', 'api/**/*.js', 'vite.config.js', 'eslint.config.js'],
+    files: ['server.js', '{api,config,server,shared,test}/**/*.js', '*.config.js'],
     extends: [js.configs.recommended],
     languageOptions: {
-      globals: {
-        ...globals.node,
-        ...globals.browser,
-      },
+      globals: globals.node,
     },
   },
 ])
