@@ -58,7 +58,7 @@
 }
 
 .hero-portrait img {
-  /* The PNG has transparent margins on both sides of the shoulders. */
+  /* The portrait has transparent margins on both sides of the shoulders. */
   flex: none;
   width: auto;
   height: auto;
@@ -192,7 +192,7 @@
 /* Entrance effects use transform independently from the pointer's translate. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-word { animation: hero-reveal .85s cubic-bezier(.2,.75,.2,1) backwards; }
-  .hero-portrait { animation: hero-rise .85s .13s backwards; }
+  .hero-portrait { animation: hero-rise .45s ease-out; }
   .hero-line { animation: hero-reveal .6s .28s backwards; }
   .hero-line + .hero-line { animation-delay: .39s; }
   .hero .role { animation: hero-fade .45s .55s backwards; }
