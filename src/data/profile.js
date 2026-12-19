@@ -1,8 +1,8 @@
 export const profile = {
   name: 'Gaurav Singh',
   role: 'Full-Stack Developer',
-  location: 'India',
-  intro: 'I build web apps with React, Next.js, and Node.js, from real-time chat rooms to AI-powered reading companions.',
+  location: 'Nashik, India',
+  intro: 'I build web apps with React, Next.js, and Node.js, focusing on accessibility, performance, and user experience.',
   email: 'gs7august@gmail.com',
   resume: 'https://drive.google.com/file/d/16HAzU3AO9Q4pjQdm9iEPtFSTXM5OMBKR/view?usp=drive_link',
   socials: {
